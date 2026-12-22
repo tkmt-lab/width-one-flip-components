@@ -1,0 +1,457 @@
+{
+  "positive": {
+    "shapes": {
+      "2x2": {
+        "groups": 80,
+        "empty": 0,
+        "unique": 24,
+        "multiple": 56,
+        "partitions": 224,
+        "valid_ranks": 224,
+        "count": 80,
+        "count_bad": 0,
+        "rank": 224,
+        "rank_bad": 0,
+        "unrank": 224,
+        "unrank_bad": 0,
+        "prev": 224,
+        "prev_bad": 0,
+        "prev_none": 80,
+        "prev_none_bad": 0,
+        "next": 224,
+        "next_bad": 0,
+        "next_none": 80,
+        "next_none_bad": 0,
+        "next_some": 144,
+        "next_some_bad": 0,
+        "reverse_next": 144,
+        "reverse_next_bad": 0,
+        "prev_some": 144,
+        "prev_some_bad": 0,
+        "reverse_prev": 144,
+        "reverse_prev_bad": 0,
+        "tables": 64
+      },
+      "2x3": {
+        "groups": 192,
+        "empty": 32,
+        "unique": 68,
+        "multiple": 92,
+        "partitions": 448,
+        "valid_ranks": 448,
+        "count": 192,
+        "count_bad": 0,
+        "rank": 448,
+        "rank_bad": 0,
+        "unrank": 448,
+        "unrank_bad": 0,
+        "prev": 448,
+        "prev_bad": 0,
+        "prev_none": 160,
+        "prev_none_bad": 0,
+        "next": 448,
+        "next_bad": 0,
+        "next_none": 160,
+        "next_none_bad": 0,
+        "next_some": 288,
+        "next_some_bad": 0,
+        "reverse_next": 288,
+        "reverse_next_bad": 0,
+        "prev_some": 288,
+        "prev_some_bad": 0,
+        "reverse_prev": 288,
+        "reverse_prev_bad": 0,
+        "tables": 128
+      },
+      "3x2": {
+        "groups": 192,
+        "empty": 32,
+        "unique": 68,
+        "multiple": 92,
+        "partitions": 448,
+        "valid_ranks": 448,
+        "count": 192,
+        "count_bad": 0,
+        "rank": 448,
+        "rank_bad": 0,
+        "unrank": 448,
+        "unrank_bad": 0,
+        "prev": 448,
+        "prev_bad": 0,
+        "prev_none": 160,
+        "prev_none_bad": 0,
+        "next": 448,
+        "next_bad": 0,
+        "next_none": 160,
+        "next_none_bad": 0,
+        "next_some": 288,
+        "next_some_bad": 0,
+        "reverse_next": 288,
+        "reverse_next_bad": 0,
+        "prev_some": 288,
+        "prev_some_bad": 0,
+        "reverse_prev": 288,
+        "reverse_prev_bad": 0,
+        "tables": 128
+      },
+      "3x3": {
+        "groups": 528,
+        "empty": 128,
+        "unique": 128,
+        "multiple": 272,
+        "partitions": 1536,
+        "valid_ranks": 1536,
+        "count": 528,
+        "count_bad": 0,
+        "rank": 1536,
+        "rank_bad": 0,
+        "unrank": 1536,
+        "unrank_bad": 0,
+        "prev": 1536,
+        "prev_bad": 0,
+        "prev_none": 400,
+        "prev_none_bad": 0,
+        "next": 1536,
+        "next_bad": 0,
+        "next_none": 400,
+        "next_none_bad": 0,
+        "next_some": 1136,
+        "next_some_bad": 0,
+        "reverse_next": 1136,
+        "reverse_next_bad": 0,
+        "prev_some": 1136,
+        "prev_some_bad": 0,
+        "reverse_prev": 1136,
+        "reverse_prev_bad": 0,
+        "tables": 256
+      }
+    },
+    "truth_sha256": "caecb3a0feef6f061308bc8a2863a551d53a10cb58dfa016bbfb291f0d6e8af1",
+    "truth_bytes": 469810
+  },
+  "negative": {
+    "by_shape": {
+      "2x2": {
+        "minus_one": {
+          "unrank": {
+            "attempted": 80,
+            "rejected": 80
+          }
+        },
+        "upper_empty": {
+          "unrank": {
+            "attempted": 0,
+            "rejected": 0
+          }
+        },
+        "upper_nonempty": {
+          "unrank": {
+            "attempted": 80,
+            "rejected": 80
+          }
+        },
+        "other_order": {
+          "rank": {
+            "attempted": 40,
+            "rejected": 40
+          },
+          "neighbors": {
+            "attempted": 40,
+            "rejected": 40
+          }
+        },
+        "over_capacity": {
+          "rank": {
+            "attempted": 216,
+            "rejected": 216
+          },
+          "neighbors": {
+            "attempted": 216,
+            "rejected": 216
+          }
+        },
+        "outside_board": {
+          "rank": {
+            "attempted": 80,
+            "rejected": 80
+          },
+          "neighbors": {
+            "attempted": 80,
+            "rejected": 80
+          }
+        },
+        "missing_face": {
+          "rank": {
+            "attempted": 80,
+            "rejected": 80
+          },
+          "neighbors": {
+            "attempted": 80,
+            "rejected": 80
+          }
+        },
+        "duplicate_extra": {
+          "rank": {
+            "attempted": 80,
+            "rejected": 80
+          },
+          "neighbors": {
+            "attempted": 80,
+            "rejected": 80
+          }
+        },
+        "duplicate_replaced": {
+          "rank": {
+            "attempted": 80,
+            "rejected": 80
+          },
+          "neighbors": {
+            "attempted": 80,
+            "rejected": 80
+          }
+        }
+      },
+      "2x3": {
+        "minus_one": {
+          "unrank": {
+            "attempted": 192,
+            "rejected": 192
+          }
+        },
+        "upper_empty": {
+          "unrank": {
+            "attempted": 32,
+            "rejected": 32
+          }
+        },
+        "upper_nonempty": {
+          "unrank": {
+            "attempted": 160,
+            "rejected": 160
+          }
+        },
+        "other_order": {
+          "rank": {
+            "attempted": 144,
+            "rejected": 144
+          },
+          "neighbors": {
+            "attempted": 144,
+            "rejected": 144
+          }
+        },
+        "over_capacity": {
+          "rank": {
+            "attempted": 1328,
+            "rejected": 1328
+          },
+          "neighbors": {
+            "attempted": 1328,
+            "rejected": 1328
+          }
+        },
+        "outside_board": {
+          "rank": {
+            "attempted": 192,
+            "rejected": 192
+          },
+          "neighbors": {
+            "attempted": 192,
+            "rejected": 192
+          }
+        },
+        "missing_face": {
+          "rank": {
+            "attempted": 192,
+            "rejected": 192
+          },
+          "neighbors": {
+            "attempted": 192,
+            "rejected": 192
+          }
+        },
+        "duplicate_extra": {
+          "rank": {
+            "attempted": 192,
+            "rejected": 192
+          },
+          "neighbors": {
+            "attempted": 192,
+            "rejected": 192
+          }
+        },
+        "duplicate_replaced": {
+          "rank": {
+            "attempted": 192,
+            "rejected": 192
+          },
+          "neighbors": {
+            "attempted": 192,
+            "rejected": 192
+          }
+        }
+      },
+      "3x2": {
+        "minus_one": {
+          "unrank": {
+            "attempted": 192,
+            "rejected": 192
+          }
+        },
+        "upper_empty": {
+          "unrank": {
+            "attempted": 32,
+            "rejected": 32
+          }
+        },
+        "upper_nonempty": {
+          "unrank": {
+            "attempted": 160,
+            "rejected": 160
+          }
+        },
+        "other_order": {
+          "rank": {
+            "attempted": 144,
+            "rejected": 144
+          },
+          "neighbors": {
+            "attempted": 144,
+            "rejected": 144
+          }
+        },
+        "over_capacity": {
+          "rank": {
+            "attempted": 1328,
+            "rejected": 1328
+          },
+          "neighbors": {
+            "attempted": 1328,
+            "rejected": 1328
+          }
+        },
+        "outside_board": {
+          "rank": {
+            "attempted": 192,
+            "rejected": 192
+          },
+          "neighbors": {
+            "attempted": 192,
+            "rejected": 192
+          }
+        },
+        "missing_face": {
+          "rank": {
+            "attempted": 192,
+            "rejected": 192
+          },
+          "neighbors": {
+            "attempted": 192,
+            "rejected": 192
+          }
+        },
+        "duplicate_extra": {
+          "rank": {
+            "attempted": 192,
+            "rejected": 192
+          },
+          "neighbors": {
+            "attempted": 192,
+            "rejected": 192
+          }
+        },
+        "duplicate_replaced": {
+          "rank": {
+            "attempted": 192,
+            "rejected": 192
+          },
+          "neighbors": {
+            "attempted": 192,
+            "rejected": 192
+          }
+        }
+      },
+      "3x3": {
+        "minus_one": {
+          "unrank": {
+            "attempted": 528,
+            "rejected": 528
+          }
+        },
+        "upper_empty": {
+          "unrank": {
+            "attempted": 128,
+            "rejected": 128
+          }
+        },
+        "upper_nonempty": {
+          "unrank": {
+            "attempted": 400,
+            "rejected": 400
+          }
+        },
+        "other_order": {
+          "rank": {
+            "attempted": 1096,
+            "rejected": 1096
+          },
+          "neighbors": {
+            "attempted": 1096,
+            "rejected": 1096
+          }
+        },
+        "over_capacity": {
+          "rank": {
+            "attempted": 7928,
+            "rejected": 7928
+          },
+          "neighbors": {
+            "attempted": 7928,
+            "rejected": 7928
+          }
+        },
+        "outside_board": {
+          "rank": {
+            "attempted": 528,
+            "rejected": 528
+          },
+          "neighbors": {
+            "attempted": 528,
+            "rejected": 528
+          }
+        },
+        "missing_face": {
+          "rank": {
+            "attempted": 528,
+            "rejected": 528
+          },
+          "neighbors": {
+            "attempted": 528,
+            "rejected": 528
+          }
+        },
+        "duplicate_extra": {
+          "rank": {
+            "attempted": 528,
+            "rejected": 528
+          },
+          "neighbors": {
+            "attempted": 528,
+            "rejected": 528
+          }
+        },
+        "duplicate_replaced": {
+          "rank": {
+            "attempted": 528,
+            "rejected": 528
+          },
+          "neighbors": {
+            "attempted": 528,
+            "rejected": 528
+          }
+        }
+      }
+    },
+    "failures": []
+  }
+}

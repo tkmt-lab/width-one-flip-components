@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+type: software
+message: "Cite the article and identify the version of the supporting files used."
+title: "Flip components and prescribed orders for degree-bounded triangulations of width-one lattice trapezoids"
+version: "1.0.0"
+authors:
+  - family-names: Takimoto
+    given-names: Tatsuhiko
+license: [Apache-2.0, CC-BY-4.0]
+date-released: 2026-12-24
+preferred-citation:
+  type: article
+  title: "Flip components and prescribed orders for degree-bounded triangulations of width-one lattice trapezoids"
+  authors:
+    - family-names: Takimoto
+      given-names: Tatsuhiko
+  license: CC-BY-4.0
+  notes: "Manuscript, version 1.0.0."

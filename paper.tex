@@ -1,0 +1,765 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\choosecount}[2]{\operatorname{binom}(#1,#2)}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,allcolors=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Flip components and prescribed orders for degree-bounded triangulations of width-one lattice trapezoids},
+ pdfauthor={Tatsuhiko Takimoto}}
+\newcommand{\word}[1]{\mathsf{#1}}
+\newcommand{\board}{\mathcal{G}_{\sigma}}
+\newcommand{\construction}{\paragraph{Construction and proof.}}
+\newcommand{\attack}{\paragraph{Boundary check.}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\pagestyle{plain}
+\title{\Large\bfseries Flip components and prescribed orders for degree-bounded\\ triangulations of width-one lattice trapezoids}
+\author{Tatsuhiko Takimoto}
+\date{\small Version 1.0.0 \enspace 24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study triangulations that use every lattice point of a width-one trapezoid with fixed coordinate labels and $m,n\ge2$ unit intervals on its bottom and top rows.
+Each vertex, including each of the four endpoints, has a positive integer capacity $c$ and a degree bound of $3+c$ inside a row or $2+c$ at its ends, counting boundary edges.
+If an admissible triangulation exists, two admissible triangulations are joined by legal diagonal flips exactly when their faces, read from the left leg to the right, give the same order of arrival at row-interior vertices of original capacity one.
+Within a component the flip distance counts the pairs, among all $mn$ bottom--top pairs of unit intervals, whose faces occur in opposite orders.
+For fixed numbers $a,b$ of these marked vertices on the two rows, the maximum number of components over row lengths and capacity assignments is $\choosecount{a+b}{a}$, attained for every $a,b\ge0$.
+
+We derive the criterion by translating degree bounds into implications and endpoint unit clauses and locating the comparisons that are forced to move together.
+A board with no admissible triangulation has zero components.
+For four procedures with a prescribed order of arrival at the marked vertices we allow $m,n\ge1$.
+We decide feasibility and count solutions even for empty classes, and recover the coordinates of a witness whenever one exists.
+Without listing all solutions we find the immediate lexicographic neighbors (with a missing value on either absent side) and zero-based rank of a member, or recover the coordinates at any integer rank $0\le k<N$ in a class of size $N$.
+Appendix~G is a corollary of the rank bijection K in a single fixed class.
+For the four shapes with two or three intervals on each row we checked reachability, distances on reachable pairs and coordinate catalogs by prescribed order.
+The eight Lean modules cover the correspondence between bounded height sequences and legal comparison tables, the reachability criterion on tables, the component bound and its attainment for all mark counts. Section~\ref{sec:L} reports the type check of 22 December 2026.
+We prove the coordinate correspondence, degree and flip rules, within-component distance formula and four procedures on paper.
+Our comparison with previous work is confined to the results in the versions cited.
+Priority remains open.
+\end{abstract}
+
+\section{From a geometric flip to a change of order}
+A flip can reverse the order in which two unit intervals occur in a sweep of the strip.
+Degree bounds prevent some reversals. Which comparisons must remain
+unchanged throughout a sequence of flips? We identify them from the
+capacities alone, then ask how many different orders one board can realize.
+The letters M, Q, R, S, L, P, D, C, H, K and G identify the claims
+in \texttt{claims.json}.
+\subsection{M. Vertices, faces and steps}\label{sec:M}
+Write $L_i=(i,0)$ for $0\le i\le m$ and $U_j=(j,1)$ for $0\le j\le n$.
+We call these two labeled rows together with capacities $c_i$ at $L_i$
+and $d_j$ at $U_j$ a board. For M, Q and R the interval counts satisfy
+$m,n\ge2$. All capacities are positive integers. A triangulation tiles
+the convex hull face to face with positive-area triangles, uses all the
+given vertices and has no vertex in the relative interior of an edge.
+Degree counts distinct incident edges, including horizontal edges and
+the two legs. At a vertex of capacity $c$ we allow degree at most
+$3+c$ for a row-interior vertex and $2+c$ for an endpoint.
+The vertices of the flip graph are the triangulations satisfying these
+bounds. Two are adjacent when replacing the diagonal of a strictly
+convex quadrilateral formed by two faces takes one to the other.
+
+\construction
+Start at the left leg $L_0U_0$. Peel off the face immediately to the right
+of the current cross edge $L_iU_j$. Its third vertex can only be $L_{i+1}$
+or $U_{j+1}$, since a longer horizontal edge would skip a lattice point.
+Record the step as $B_{i+1}$ or $T_{j+1}$, respectively, and continue to
+the right leg $L_mU_n$. In the resulting word the indices on each letter
+increase consecutively, so we can suppress them.
+
+Conversely, for any shuffle of $m$ bottom and $n$ top steps, attach the
+triangle on the next unit interval and the current opposite vertex.
+At each height $0<y<1$ the abscissa $(1-y)i+yj$ of the cross edge
+strictly increases at each step. The slices between successive edges
+therefore partition the slice of the hull. This construction inverts
+peeling. Consecutive unlike steps span a strictly convex quadrilateral,
+and interchanging them replaces its diagonal. Like steps give three
+collinear vertices. Every internal edge separates consecutive faces,
+so the legal flips are exactly the swaps $\word{BT}\leftrightarrow
+\word{TB}$ that preserve admissibility.
+
+While one row stays at a vertex and the other advances $r$ times, the
+vertex acquires $r$ cross edges in addition to the one at arrival.
+Adding the horizontal edges gives degree $3+r$ inside a row and $2+r$
+at its ends. Let $h_i$ count top steps before $B_i$ and $g_j$ bottom
+steps before $T_j$. With
+\[
+ h_0=g_0=0,\qquad h_{m+1}=n,\qquad g_{n+1}=m,
+\]
+the uses at $L_i,U_j$ are $h_{i+1}-h_i,g_{j+1}-g_j$, respectively.
+Each use must be at most the corresponding capacity. The word
+bijection and these degree formulas also work for $m,n\ge1$.
+
+Mark the arrivals indexed by
+\[
+ I=\{i:0<i<m,\ c_i=1\},\qquad J=\{j:0<j<n,\ d_j=1\}.
+\]
+Use the original capacities. A marked step crosses the unit interval
+whose \emph{right} endpoint is the marked vertex. Keep only $B_i$ for
+$i\in I$ and $T_j$ for $j\in J$, in their original order. Call this
+subsequence the \emph{extracted word}. Its unindexed letters determine
+all its indices because the order within each row is fixed.
+
+\subsection{Q. Components and shortest paths}\label{sec:Q}
+Fix a board as in M with at least one admissible triangulation. For an
+admissible word $u$, define the comparison
+\[
+ x_{ij}(u)=[T_j\text{ precedes } B_i]=[h_i(u)\ge j],
+ \qquad 1\le i\le m,\quad 1\le j\le n.
+\]
+Two admissible triangulations $u,v$ lie in the same component if and
+only if their extracted words agree. In that component their distance is
+\begin{equation}\label{eq:distance}
+ d(u,v)=\sum_{i=1}^m\sum_{j=1}^n |x_{ij}(u)-x_{ij}(v)|
+       =\sum_{i=1}^m|h_i(u)-h_i(v)|.
+\end{equation}
+The component test uses $I\times J$. The distance uses all $mn$ comparisons.
+
+The general reachability test is known from Pitman~\cite[Corollary~9]{pitman}
+and the proof of Theorem~43 in Scharpfenecker~\cite[p.~113]{scharpfenecker}.
+Here we identify the comparisons that matter from the degree bounds.
+We use both steps of the proof of Lemma~4.9 of Gopalan et al.\
+\cite[PDF pp.~19--20]{gopalan}. A nontrivial cycle freezes its literals.
+A source among the differing true literals gives a legal change.
+Section~\ref{sec:S} explains how we apply the second step here.
+
+\construction
+An arrow between cells requires truth at the target whenever the source
+is true. Include every arrow below whose two cells are on the board,
+using interior indices for the capacity rules.
+\[
+\begin{aligned}
+\text{order}\quad &(i,j)\to(i,j-1),\qquad (i,j)\to(i+1,j),\\
+\text{bottom capacity}\quad &(i+1,j)\to(i,j-c_i),\\
+\text{top capacity}\quad &(i,j)\to(i+d_j,j+1).
+\end{aligned}
+\]
+The order arrows make each row of true cells an initial segment of
+length $h_i$, with $h_i$ nondecreasing. To decode, insert enough top steps
+before $B_i$ to bring their total to $h_i$, then append any remaining
+top steps after $B_m$. This gives the unique word with these comparisons.
+
+If $h_{i+1}>h_i+c_i$, the bottom arrow with $j=h_i+c_i+1$ fails.
+Conversely any failed bottom arrow implies this excess. A top arrow
+fails exactly when $h_i\ge j$ and $h_{i+d_j}<j+1$. By monotonicity
+all $d_j+1$ bottom steps from $i$ through $i+d_j$ then have height $j$.
+Conversely an excessive run at height $j$ yields this violation at its start.
+
+\paragraph{Endpoint unit clauses.}
+Add the following values only under the conditions on the right.
+\[
+\begin{array}{rll}
+ L_0:\ h_1\le c_0 & x_{1,c_0+1}=0 & (c_0<n),\\
+ L_m:\ n-h_m\le c_m & x_{m,n-c_m}=1 & (c_m<n),\\
+ U_0:\ g_1\le d_0 & x_{d_0+1,1}=1 & (d_0<m),\\
+ U_n:\ m-g_n\le d_n & x_{m-d_n,n}=0 & (d_n<m).
+\end{array}
+\]
+The first $g_1$ bottom steps have height zero and the last $m-g_n$
+have height $n$. Together with the threshold definition this verifies
+all four equivalences. When a condition on the right fails, the
+corresponding bound holds automatically.
+
+Thus satisfying assignments are exactly admissible words. Swapping
+$B_i,T_j$ changes just $x_{ij}$. Conversely, if just one comparison
+changes, no third step can separate its two letters. Such a step would
+have to change order with one of them, and steps in the same row keep
+their order. This proves the correspondence in both directions for edges.
+
+\paragraph{Which comparisons are frozen?}
+In the directed graph of binary implications the potential $i-j$
+increases by $1$ on order arrows and by $c_i-1$ or $d_j-1$ on capacity
+arrows. Positivity makes every increment nonnegative. On a cycle every
+increment is zero, so each edge joins neighbors on a single diagonal.
+To cross the cut between $(i,j)$ and $(i+1,j+1)$ and return requires
+both arrows across that cut. They exist precisely for $i\in I,j\in J$.
+The maximal chains of such links therefore give all strongly connected
+components with at least two cells. Their cells have equal values and
+no one-bit move can change their common value. Unit clauses may force
+some values even across components. Along any path all comparisons on
+$I\times J$ stay fixed. Together with the two row orders they specify
+the extracted word uniquely.
+
+\paragraph{A path attaining the lower bound.}
+Suppose the extracted words agree. The assignments agree on every
+nontrivial chain. Write $X,Y$ for their true sets and $Z=X\cap Y$.
+All three are closed under implications and obey the unit clauses.
+The difference $X\setminus Z$ induces an acyclic graph because all its
+cells are singleton strongly connected components. While it is nonempty,
+remove a cell with no incoming arrow in the remaining difference.
+No arrow can point to it from $Z$, by closure. No positive unit clause
+requires it, since $Z$ satisfies the units. Each removal is legal.
+Join this path to the reverse of the one obtained from $Y$ in the same
+way. Each differing cell changes once, and every path must change each
+such cell at least once. The initial segments in each row give the
+second equality in~\eqref{eq:distance}. \hfill$\square$
+
+\subsection{R. The maximum number of components}\label{sec:R}
+For $a=|I|$ and $b=|J|$ the number of components is at most
+$\choosecount{a+b}{a}$. For every fixed pair $a,b\ge0$ of integers, one
+can choose lengths $m,n\ge2$ and capacities so that a single board
+attains this bound.
+
+Given Q, the upper bound just counts shuffles of two ordered lists.
+The point of R is that for each pair $a,b$ one board realizes all
+these shuffles simultaneously.
+
+\construction
+An empty graph has zero components. Otherwise Q identifies components
+with realized shuffles of the two ordered lists of marks. There are
+$\choosecount{a+b}{a}$ candidate shuffles. Take
+\[
+ m=2\max(1,a),\qquad n=2\max(1,b).
+\]
+Give capacity one to the odd interior positions $1,3,\ldots,2a-1$
+below and $1,3,\ldots,2b-1$ above, using an empty list for a zero count.
+Give every other vertex the opposite row length. When $a,b>0$, double
+each letter of any desired shuffle to $\word{BB}$ or $\word{TT}$.
+The first step reaches a mark and the second immediately leaves it,
+so its use is zero. The remaining vertices allow every possible use.
+When $ab=0$ there is just one shuffle, so every nonempty instance has
+one component. On the constructed board $B^mT^n$ is admissible in this
+case. \hfill$\square$
+
+\paragraph{Why positivity matters.}
+For $m=n=2$ give both rows capacities $(2,1,2)$. Of the six shuffles
+four are admissible, with just the two edges
+\[
+ \word{BBTT}\longleftrightarrow\word{BTBT}\quad
+   (\word{BT}),\qquad
+ \word{TBTB}\longleftrightarrow\word{TTBB}\quad
+   (\word{TB}).
+\]
+The parentheses give the extracted words. The first flip replaces
+$L_2U_0$ by $L_1U_1$. Only the comparison of $B_2$ with $T_1$ changes,
+so the distance is one despite agreement on every marked comparison.
+Now give both rows $(2,0,2)$. The two middle degree bounds fall from
+four to three. Only $\word{BBTT}$ and $\word{TTBB}$ remain, each with
+both middle degrees three. Their only possible flip targets have both
+middle degrees four. The two isolated vertices have the same empty
+extracted word. Allowing zero would invalidate Q and exceed the bound
+of one obtained by substituting $a=b=0$ in R.
+
+\paragraph{Why the positions may have to change.}
+Take $m=3,n=4$ with capacities $(4,1,1,4)$ and $(3,1,1,3,3)$.
+For the extracted word $\word{BTTB}$, two top steps must intervene
+between consecutive marked bottom steps, exceeding capacity one.
+The symmetric obstruction excludes $\word{TBBT}$. The other four
+orders $\word{BBTT},\word{BTBT},\word{TBTB},\word{TTBB}$ occur, for
+example in $\word{BBBTTTT},\word{BTBTBTT},\word{TBTBTBT},\word{TTTTBBB}$,
+respectively. With both rows $(4,1,4,1,4)$ the doubling construction
+realizes all six orders for the same $a=b=2$.
+
+\section{Relation to earlier results and scope of the proofs}
+\subsection{S. An explicit 2-CNF formula}\label{sec:S}
+Replace each implication $u\Rightarrow v$ in Q by $\neg u\lor v$
+and include the endpoint units. The only variables are the $mn$
+comparisons. The decoding and adjacency proofs give a graph isomorphism
+between the legal flip graph and the satisfying assignments joined by
+single-variable changes.
+
+For two solutions in the same component, the Hamming distance formula
+is the explicit 2-CNF case of Gopalan et al.~\cite[Sec.~4.2, Lemma~4.3,
+PDF pp.~17--18]{gopalan}. The direct proof on p.~17 applies here.
+Schwerdtfeger's correction~\cite[Sec.~3.2, PDF pp.~10--12]{schwerdtfeger}
+requires the more general relations to remain componentwise bijunctive
+after variable identification. Identifying variables in our unit and
+binary clauses still gives a 2-CNF formula.
+
+Lemma~4.9 of Gopalan et al.~\cite[Sec.~4.3, PDF pp.~19--20]{gopalan}
+gives a polynomial-time connectivity test for the whole solution graph
+of a formula over bijunctive relations.
+After conversion to 2-CNF the proof fixes variables that take only
+one value. Literals on a nontrivial implication cycle must then agree
+and cannot change one at a time. In the acyclic case the authors
+consider a closest pair of solutions in different components. Among
+the literals true in the first solution and false in the second, some
+literal has no incoming arrow from that set. Flipping it gives a
+solution closer to the second, a contradiction.
+
+Pitman~\cite[pp.~47, 52--53, Lemma~8 and Corollary~9]{pitman}
+gives the pairwise criterion for binary clauses on distinct variables.
+Two satisfying assignments are connected exactly when they agree on
+every nontrivial strongly connected component of the implication graph.
+Scharpfenecker~\cite[p.~113, proof of Theorem~43]{scharpfenecker}
+states the test in terms of cycles through variables on which the
+assignments differ. To apply Pitman's result here, first omit the four
+endpoint unit constraints. Both assignments satisfy the binary clauses.
+When the criterion holds, the path in Lemma~8 changes only variables
+on which they differ. Thus it preserves every endpoint unit, since both
+assignments satisfy that unit. Conversely, any path for the full formula remains a path after we omit the units.
+
+Pitman's Theorem~10 \cite[p.~53]{pitman} bounds the number of components
+of a satisfiable binary formula by $2^k$, where $k$ counts complementary pairs
+of nontrivial strongly connected components. In the strip, R counts
+merges of the two rows of marks and realizes all $\choosecount{a+b}{a}$
+merges on one board for each $a,b$.
+
+In Q we use the source flip locally. Only the graph induced by the difference
+needs to be acyclic. Agreement on the nontrivial chains ensures this
+for each descent to $X\cap Y$. The strip argument locates the links
+of the chains at pairs of capacity-one interior vertices and reads
+their values as an arrival order.
+
+The allowed moves matter even when the solutions form a distributive
+lattice, as the nonempty family of legal true sets does under union
+and intersection. In Propp's lattice of orientations with fixed
+circulation, a move pushes down a maximal accessibility class other
+than the distinguished class. Edges within a class have fixed directions
+\cite[Theorem~1 and Proposition~4, PDF pp.~4, 8--9]{propp}.
+For $\Delta$-bonds, Felsner and Knauer contract rigid edges and use
+vertex pushes on the reduced graph
+\cite[Sec.~3, Lemmas~6 and 9, Theorem~6, PDF pp.~7--9]{fk}.
+In Q a flip changes only one comparison, so it cannot move a nontrivial
+chain as a unit.
+
+For integer linear systems on a finite domain with at most two variables
+per inequality, Kimura and Suzuki test reachability by following a path
+monotone with respect to a target $t$ to the unique $t$-minimal solution
+in the starting component
+\cite[Lemma~3.4 and Proposition~3.8, PDF pp.~9--10]{ks}.
+Here the marked comparisons let us test reachability directly.
+
+For the unrestricted strip, Kaibel and Ziegler~\cite[Secs.~2 and 2.1,
+PDF pp.~4--5]{kaibel} give the shuffle bijection immediately before
+their rectangular formula (2.1). The printed p.~280 supports the
+all-vertices definition. Eppstein's Theorem~2 and two-line example
+\cite[Secs.~6--7, PDF pp.~13--15, journal pp.~15--17]{eppstein}
+give an isometric hypercube embedding for the unrestricted graph.
+Any five points here include three collinear points, ruling out a
+strictly convex pentagon. Aichholzer et al.~\cite[Sec.~2, Theorems~1--2,
+PDF pp.~2--3]{aichholzer} study points in convex position under a common
+degree bound. Our rows contain collinear triples and the bounds can
+vary by vertex. For Kaibel and Ziegler, Aichholzer et al., Gopalan et al.\ and
+Schwerdtfeger the main result locations refer to the specified author
+versions. Apart from the definition on printed p.~280, we have not
+confirmed the corresponding locations in print.
+
+For a rectangle of width one, Caputo et al.\
+\cite[PDF p.~3 and Lemma~3.2 on p.~6]{cmst} identify diagonal flips
+with mountain and valley flips of a lattice path. For lattice rectangles with
+prescribed edges they recall a formula that sums tree
+distances over edge midpoints to obtain flip distance. Q imposes degree bounds.
+
+\paragraph{Scope of the comparison.}
+Bigdeli and Lubiw~\cite[Theorems~3 and 15, PDF pp.~6--8 and 18]{bl}
+study how forbidding an edge affects components. Here an upper bound
+limits how many edges a vertex can use together. In the example below
+the four legal triangulations collectively use every possible cross edge.
+No individual edge can be forbidden while retaining all four.
+
+Through 21 December 2026 (UTC) we reviewed freely available versions
+and citation records on two-line triangulations, degree bounds, forbidden
+edges and Boolean reconfiguration, using OpenAlex, Semantic Scholar,
+OpenCitations and Crossref. A further review on 22 December covered
+lattice moves, integer reconfiguration and pairwise reachability. In these sources we found no previous
+result with the same model and quantifiers as Q or R.
+Some records were available only as titles. The second OpenAlex page
+of citations to Gopalan et al.\ remains unread. We could not consult
+Scharpfenecker's ECCC TR15-101 or Scharpfenecker and Tor\'an's ECCC
+TR16-024 to check whether they describe components of general 2-CNF
+solution graphs by values on implication cycles. Priority remains open.
+
+\attack
+With both rows $(2,1,2)$, the unrestricted distance from $\word{BTBT}$
+to $\word{TBTB}$ is two. The two possible intermediate words
+$\word{BTTB}$ and $\word{TBBT}$ each use a middle vertex twice.
+Both are excluded. The two endpoints differ in two comparisons but
+belong to different admissible components, as the two edges in R show.
+
+\subsection{L. What the formalization covers}\label{sec:L}
+On 2026-12-22 all eight modules passed type checking with the official
+release of Lean 4.35.0. For each of the four main declarations below,
+Lean reported only the axioms \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}.
+
+For zero-based cells $(i,j)$ the comparison is $j<h_{i+1}$. For $n>0$ and heights bounded
+by $n$, \texttt{height\_encoding\_iff} equates the height rules with
+legality of the threshold table. For $n>0$ every legal table recovers a unique
+bounded height sequence. A unit change at one height corresponds to a
+single changed bit.
+
+For positive capacities and two legal tables,
+\texttt{connected\_iff\_marked} equates agreement on marked comparisons
+with the existence of a one-bit walk.
+For positive capacities, \texttt{board\_component\_bound} gives the upper
+bound on the number of pairwise disconnected legal tables. For each pair of nonnegative mark
+counts, \texttt{sharp\_for\_all} gives lengths at least two, a positive board
+attaining the bound and representatives covering its legal tables.
+The walk proposition records existence only. We use the paper proofs
+in M and Q to connect coordinates, words, degrees and flips to these
+tables and to establish shortest lengths. We also prove D, C, H and K on paper.
+
+\section{Methods and finite checks}
+\paragraph{Use of AI.}
+OpenAI Codex helped derive the component criterion and the construction
+attaining the bound. It drafted proofs and the eight Lean modules, wrote
+and ran numerical and boundary checks, and prepared the English manuscript
+and accompanying files. Codex and Anthropic's Claude reviewed prior work.
+Anthropic's Claude Fable helped select results and define the scope.
+The records give no model versions for Codex, Fable or the Claude literature
+review. A separate reader, Claude Opus 5.6, checked the arguments and
+ran independent enumerations on small boards.
+Tatsuhiko Takimoto takes responsibility for the claims and presentation.
+
+\paragraph{Reproduction.}
+Run \texttt{python3 -B check\_packet.py} from the root of the accompanying
+files. Repeat with \texttt{python3 -OB check\_packet.py}. The program
+regenerates the seven source tables for the first set of checks,
+runs the queries behind five more tables against a fixed coordinate
+catalog and checks the two tables below and their denominators in
+both the source and the PDF. See \texttt{README.md} for dependencies.
+
+\subsection{P. Reachability and distance on four shapes}\label{sec:P}
+Let $m,n$ vary independently over $\{2,3\}$. Assign each bottom vertex
+a capacity in $\{1,\ldots,n\}$ and each top vertex a capacity in
+$\{1,\ldots,m\}$, independently, including all endpoints. The coordinate
+check enumerated noncrossing triangulations using all vertices, filtered
+them by actual degrees and ran breadth-first search from every admissible
+starting vertex in the graph of legal flips on strictly convex quadrilaterals.
+
+% begin pairs
+Across 7,489 capacity assignments we checked reachability on 666,660 ordered pairs of admissible triangulations, including self-pairs.
+We checked distances on the 635,386 reachable ordered pairs.
+% end pairs
+In Table~\ref{tab:p} every reachability result agreed with the extracted-word test and every
+finite distance agreed with~\eqref{eq:distance}. For component sizes
+$s_1,\ldots,s_r$ the two denominators contributed by one assignment
+are $(\sum_i s_i)^2$ and $\sum_i s_i^2$, respectively.
+
+\begin{table}[htbp]
+\centering
+\caption{Coordinate checks for P. Shape lists the bottom row first.
+Reach errors count disagreements on reachability. Distance errors
+are measured on reachable ordered pairs only.}\label{tab:p}
+\small\setlength{\tabcolsep}{5pt}
+% begin P
+\begin{tabular}{lrrrrr}
+\toprule
+Shape & Assignments & Ordered pairs & Reachable & Reach errors & Distance errors \\
+\midrule
+$2\times 2$ & 64 & 840 & 790 & 0 & 0 \\
+$2\times 3$ & 432 & 12,312 & 11,842 & 0 & 0 \\
+$3\times 2$ & 432 & 12,312 & 11,842 & 0 & 0 \\
+$3\times 3$ & 6,561 & 641,196 & 610,912 & 0 & 0 \\
+\midrule
+Total & 7,489 & 666,660 & 635,386 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+% end P
+\end{table}
+
+\paragraph{Prescribed orders on the same shapes.}
+For this second check every capacity is independently one or two.
+A prescription merges the two sorted lists of marked arrivals.
+For each assignment and prescription the coordinate catalog groups
+triangulations in the resulting class and sorts them with $B<T$.
+% begin orders
+For 576 capacity assignments we checked feasibility and counts for 992 prescribed orders, including those with empty classes.
+We checked both neighbors, rank and inverse rank on 2,656 member inputs.
+% end orders
+A member input consists of one capacity assignment and one admissible
+coordinate triangulation, whose prescription is then determined.
+Each member supplies one valid rank in its own class. The checks summarized in Table~\ref{tab:orders} agreed with the catalog,
+including absent neighbors. These checks concern
+the stated finite ranges. The proofs for arbitrary lengths use the
+constructions in the other sections.
+
+\begin{table}[htbp]
+\centering
+\caption{Prescribed orders. Empty, singleton and multiple count classes
+with zero, one and at least two members. The last column counts members,
+equivalently valid ranks summed over classes.}\label{tab:orders}
+\small\setlength{\tabcolsep}{5pt}
+% begin DK
+\begin{tabular}{lrrrrrr}
+\toprule
+Shape & Assignments & Orders & Empty & Singleton & Multiple & Members \\
+\midrule
+$2\times 2$ & 64 & 80 & 0 & 24 & 56 & 224 \\
+$2\times 3$ & 128 & 192 & 32 & 68 & 92 & 448 \\
+$3\times 2$ & 128 & 192 & 32 & 68 & 92 & 448 \\
+$3\times 3$ & 256 & 528 & 128 & 128 & 272 & 1,536 \\
+\midrule
+Total & 576 & 992 & 192 & 288 & 512 & 2,656 \\
+\bottomrule
+\end{tabular}
+% end DK
+\end{table}
+
+\section{Triangulations with a prescribed arrival order}
+For D, C, H and K let $m,n\ge1$. Keep the fixed labels, all lattice
+points and the positive integer capacities at all vertices, including
+the four endpoints. Mark every interior vertex of original capacity one.
+A prescription $\sigma$ contains each marked arrival exactly once,
+preserving the index order on each row. With no marks the only
+prescription is empty. Let $\board$ be the class of all admissible
+coordinate face sets with that extracted word, and $N=|\board|$.
+Order the full words lexicographically with $B<T$. Put $L=m+n$,
+$G=(m+1)(n+1)$ and let $A$ be the total character length of the
+canonical mark labels. The four procedures avoid generating all solutions.
+
+Feasibility by reachability, tracing parents and counting paths in
+an acyclic graph are standard. For the rightmost change and least
+completion in H, see the fixed-length step of Francis and
+Marsault~\cite[PDF pp.~4--6, NextWord]{fm}. For K, Cover's enumerative
+coding rule~\cite[pp.~73--74, Proposition~1 and Inverse Algorithm]{cover}
+applies with $B=0,T=1$. We give the run tests and branch counts needed
+to use these principles on the prescribed strip.
+
+\subsection{D. Feasibility and a coordinate witness}\label{sec:D}
+At position $(i,j)$ store the last direction and its run length $r$,
+starting with no direction and $r=0$. For a proposed step let
+$r'=r+1$ when continuing a run and $r'=1$ when turning or starting.
+The tests are
+\[
+ B:\ i<m,\ r'\le d_j,\qquad T:\ j<n,\ r'\le c_i.
+\]
+If the step arrives at a mark, require its label to be item $k+1$
+of $\sigma$, where $k=|I\cap[1,i]|+|J\cap[1,j]|$ counts the marks
+passed so far. Position alone determines $k$. A run is exactly a
+period of use of the stationary vertex. These tests check the
+prescription and all degree bounds, including the final run.
+
+\construction
+At a position keep a shortest run for each last direction and a
+parent that actually realizes it. A continuation possible from a longer
+run also works from the shorter one. Until the first turn it uses no
+more capacity, and at the turn the states coincide. Processing positions
+in increasing order of $i+j$ thus leaves a representative at $(m,n)$
+exactly when $N>0$. Trace its parents back and use M to reconstruct
+all triangle coordinates. For $N=0$ there is no witness.
+
+\paragraph{Decimal input.}
+For a vertex facing $q$ intervals, replace capacity $c$ by
+$\min(c,\max(2,q))$. No use exceeds $q$, and this saturation preserves
+whether the original capacity was one. Check every digit of each finite
+positive ASCII decimal integer token, comparing by digit count and then
+lexicographically at equal length in canonical notation. This avoids
+converting an unbounded token to a machine integer. On a word RAM with
+indices fitting a word and expected amortized constant-time dictionary
+access, the integrated solver takes expected time
+$O(I_{\rm in}+A+G+W)$, where $I_{\rm in},W$ count input and output bytes
+for one physical line. It visits at most two directions per noninitial
+position. Inserting only the returned faces into the original request
+allows the checker to accept them under the original capacity tokens.
+
+\attack
+For $m=2,n=1$ with top capacities $(1,1)$ and bottom capacities
+$(2,2,2)$, $\word{BTB}$ realizes the empty prescription. Changing the
+middle bottom capacity to one requires $(B_1)$. Clipping to $q=1$
+before marking would incorrectly require $B_1$ in the first case too.
+
+\subsection{C. Exact class size}\label{sec:C}
+Use the same transitions, keeping the count of all prefixes at every
+state $(i,j,\text{direction},r)$. Start the empty prefix with weight
+one and add the weight of each parent to each legal child. Every word
+has a unique predecessor obtained by dropping its last step. Prefixes
+at the same state have the same possible continuations. Induction on
+length gives $N$ as the sum at all terminal states, with zero for an
+empty sum. Positivity is equivalent to success in D.
+
+For integer arrays the basic recurrence uses $O(GL)$ states and at
+most two multiple-precision additions out of each state, charging one
+arithmetic operation per addition. The integers are at most
+$\choosecount{L}{m}$. Append a common unrestricted suffix of the required
+composition to the distinct prefixes at any position to inject them
+into complete unrestricted words.
+
+\attack
+With $m=3,n=1$, all capacities two and no marks, the solutions are
+$\word{BBTB}$ and $\word{BTBB}$. At $(2,1)$ the prefixes $\word{BTB}$
+and $\word{TBB}$ have last runs of length one and two. Only the first
+can take another $B$. Moving both weights to the shorter state would
+also count $\word{TBBB}$, which exceeds the top right capacity.
+
+\subsection{H. Immediate neighbors}\label{sec:H}
+Given a member of $\board$, compute the coordinates of its immediate
+predecessor and successor, returning a missing value on each absent
+side. No class counts are needed.
+
+\construction
+At every position and for each possible first direction, tabulate
+backwards the shortest initial run among completing suffixes that start
+in that direction, with infinity for impossibility. Test the first step
+for bounds and the prescribed arrival. If it can finish or a completing
+turn is possible immediately afterwards, store one. Otherwise add one
+to the child's value in the same direction, keeping the result only if
+it fits the capacity. This recurrence exhausts the possibilities for
+the first turn.
+
+Replay the input prefix to know its actual last run length. For a
+continuation in the same direction add this length to the tabulated
+minimum and compare with the stationary vertex's capacity. For a turn
+use zero prior consumption. Once this initial run ends the path cannot
+return to that vertex, so this test is necessary and sufficient.
+
+To find the successor, take the rightmost $B$ that can change to $T$
+and still allow completion. Then greedily take the smallest feasible
+letter at every step. Any larger word that first differs farther left
+is larger than this candidate, which still has $B$ there. Among words
+first differing at the chosen position our completion is least. This
+proves immediacy. For the predecessor change the rightmost feasible
+$T$ to $B$ and take the greatest completion. No pivot means a missing
+neighbor on that side. A singleton has two missing neighbors. An empty
+class admits no member input. Convert each resulting word to all its faces.
+
+With in-memory integer arrays, determine marks before clipping capacities
+to opposite row lengths. When indices and run lengths fit one word,
+the $2G$ entries and sorting of input faces give time $O(G+L\log L+A)$
+and auxiliary space $O(G+L)$ words plus $O(A)$ characters. Decimal
+parsing in D lies outside this array model.
+
+\attack
+With $m=n=2$, all capacities two and empty prescription, the first
+three words are $\word{BBTT}<\word{BTBT}<\word{BTTB}$. Declaring the
+outer two to be neighbors in both directions passes a round trip but
+skips the middle coordinate triangulation.
+
+\subsection{K. Zero-based rank and its inverse}\label{sec:K}
+The members of $\board$ correspond in order to integer ranks $0\le k<N$.
+Reject nonmembers and out-of-range ranks, including every rank when $N=0$.
+
+\construction
+Let $F(p)$ count completions of one fixed prefix $p$. An illegal prefix
+has value zero, a legal terminal prefix one, and every other legal prefix
+satisfies
+\[
+ F(p)=F(pB)+F(pT).
+\]
+The next letter partitions the completions, proving the recurrence by
+induction on remaining length. C instead counts histories entering a
+state. Begin with the interval $[0,N)$. If the interval of $p$ starts
+at $s$, its children occupy
+\[
+ [s,s+F(pB)),\qquad [s+F(pB),s+F(p)).
+\]
+Each feasible leaf has width one. For the word read from the submitted
+faces add $F(pB)$ whenever taking $T$. Conversely, for a valid rank,
+take $B$ if the residual rank is below $F(pB)$, and otherwise take $T$
+and subtract $F(pB)$. The residual stays inside the chosen block in
+local coordinates and ends at zero. The two maps therefore select the
+same leaf and are inverse.
+
+\paragraph{Cost of reusing the table.}
+Partition suffixes by where their initial run ends. Positive run lengths
+form an interval capped by the board edge, remaining capacity and the
+step just before the first forbidden marked arrival. For each stopping
+point count suffixes starting in the opposite direction, counting the
+empty suffix once at the terminal point. Summing these counts gives
+the branch width. Backward cumulative sums along rows and columns
+give each such range sum by one subtraction. The first forbidden arrival
+is the next step if that step violates the order. Otherwise it is inherited
+from the next position in the same direction, with the board edge as a sentinel. The
+cumulative counts fit the unrestricted bound by prepending the straight
+run to each suffix, distinguishing different stopping points by the
+first turn.
+
+Let $S_c$ be the total bit length of the original capacities,
+$h=\operatorname{bitlength}(\choosecount{L}{m})$ and
+$w=\lceil\log_2(L+2)\rceil$. In an array-indexing model with the table
+in memory, preprocessing takes
+\[
+ O(S_c+A+Lw^2+G(h+w))\ \text{bit time},\qquad
+ O(G(h+w))\ \text{working bits}.
+\]
+The $Lw^2$ term allows for decimal index labels. Each grid position
+needs a constant number of operations on counts and indices. For fixed
+capacities and prescription, a valid query reusing the table takes
+$O(L(h+w))$ bit time including coordinate input or output of $L$ faces.
+Calling the standalone routine afresh incurs preprocessing again.
+
+\attack
+On the six-word board in H, interchange ranks zero and one of
+$\word{BBTT}$ and $\word{BTBT}$ in both maps. Both compositions remain
+identities. A coordinate catalog independently sorted with $B<T$
+detects both wrong ranks and both wrong reconstructions.
+
+\appendix
+\setcounter{section}{6}\refstepcounter{section}
+\section*{Appendix G. Transferring a rank predicate to coordinates}\label{sec:G}
+Let $X$ be a finite totally ordered set of size $N$ with membership
+checked, and let $r:X\to[N]$ and $u:[N]\to X$ be mutually inverse
+order isomorphisms, where $[N]=\{q\in\mathbb Z:0\le q<N\}$.
+For coordinates this is a corollary of K with one board, one capacity
+assignment, one prescription and one lexicographic order for all arguments.
+
+For finite $k\ge1$, suppose a predicate $P(q_1,\ldots,q_k)$ expresses
+the desired condition completely. Apply $u$ coordinatewise to the
+tuples in $[N]^k$ satisfying $P$. This gives each desired tuple exactly
+once, since applying $r$ coordinatewise is the inverse. The predicate
+specifies ordering, repetitions and open or closed boundaries. For
+unordered distinct choices impose $q_1<\cdots<q_k$ for a unique
+representative. The count is the cardinality of the integer set.
+Selection requires its own order and selection procedure. Resumption
+uses the next valid rank in that same order under the same conditions.
+Intervals, differences and sums of ranks fit this formulation. An empty
+set has no extreme members. The cost of processing the integer predicate
+depends on the predicate itself.
+
+\attack
+On a $2\times3$ board with every capacity one, consecutive identical
+letters are forbidden. There is one extra top step, so only
+$\word{TBTBT}$ is possible. It has rank zero for $(T_1,B_1,T_2)$.
+The class for $(B_1,T_1,T_2)$ on the same board is empty. Transferring
+rank zero between those classes would be invalid.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{kaibel} V. Kaibel and G. M. Ziegler.
+\emph{Counting Lattice Triangulations}. Surveys in Combinatorics 2003,
+277--308. \href{https://arxiv.org/abs/math/0211268v2}{arXiv:math/0211268v2}.
+\bibitem{eppstein} D. Eppstein.
+\emph{Happy Endings for Flip Graphs}. Journal of Computational Geometry
+1 (2010), 3--28. \href{https://arxiv.org/abs/cs/0610092v2}{arXiv:cs/0610092v2}.
+\bibitem{aichholzer} O. Aichholzer, T. Hackl, D. Orden, P. A. Ramos, G. Rote,
+A. Schulz and B. Speckmann.
+\emph{Flip Graphs of Bounded Degree Triangulations}.
+Graphs and Combinatorics 29 (2013), 1577--1593.
+\href{https://arxiv.org/abs/0903.2184v5}{arXiv:0903.2184v5}.
+\bibitem{gopalan} P. Gopalan, P. G. Kolaitis, E. Maneva and C. H. Papadimitriou.
+\emph{The Connectivity of Boolean Satisfiability: Computational and Structural Dichotomies}.
+SIAM Journal on Computing 38 (2009), 2330--2355.
+\href{https://arxiv.org/abs/cs/0609072v2}{arXiv:cs/0609072v2}.
+\bibitem{schwerdtfeger} K. W. Schwerdtfeger.
+\emph{A Computational Trichotomy for Connectivity of Boolean Satisfiability}.
+Journal on Satisfiability, Boolean Modeling and Computation 8 (2014), 173--195.
+\href{https://arxiv.org/abs/1312.4524v6}{arXiv:1312.4524v6}.
+\bibitem{bl} R. Bigdeli and A. Lubiw (2022).
+\emph{Forbidding Edges between Points in the Plane to Disconnect the
+Triangulation Flip Graph}.
+\href{https://arxiv.org/abs/2206.02700v1}{arXiv:2206.02700v1}.
+\bibitem{fm} N. Francis and V. Marsault (2023).
+\emph{Enumerating regular languages in radix order}.
+\href{https://arxiv.org/abs/2310.13309v1}{arXiv:2310.13309v1}.
+\bibitem{cover} T. M. Cover.
+\href{https://isl.stanford.edu/~cover/papers/transIT/0073cove.pdf}{\emph{Enumerative Source Encoding}}.
+IEEE Transactions on Information Theory 19(1), 1973, pp.~73--74
+for the ranking rule and its inverse.
+
+\bibitem{propp} J. Propp (2025, version 9).
+\emph{Lattice structure for orientations of graphs}.
+\href{https://arxiv.org/abs/math/0209005v9}{arXiv:math/0209005v9}.
+\bibitem{fk} S. Felsner and K. B. Knauer (2008).
+\emph{ULD-Lattices and $\Delta$-Bonds}.
+\href{https://arxiv.org/abs/0807.1217v1}{arXiv:0807.1217v1}.
+\bibitem{ks} K. Kimura and A. Suzuki (2019).
+\emph{Trichotomy for the reconfiguration problem of integer linear systems}.
+\href{https://arxiv.org/abs/1911.02786v1}{arXiv:1911.02786v1}.
+\bibitem{cmst} P. Caputo, F. Martinelli, A. Sinclair and A. Stauffer (2015).
+\emph{Dynamics of Lattice Triangulations on Thin Rectangles}.
+\href{https://arxiv.org/abs/1505.06161v1}{arXiv:1505.06161v1}.
+
+\bibitem{pitman} D. Pitman.
+\href{https://dmtcs.episciences.org/articles/534/download}{\emph{Random 2-SAT Solution Components and a Fitness Landscape}}.
+Discrete Mathematics and Theoretical Computer Science 13(2) (2011), 45--62.
+\bibitem{scharpfenecker} P. Scharpfenecker.
+\href{https://d-nb.info/1135665176/34}{\emph{Problems on Succinctly Encoded Graphs}}.
+Doctoral dissertation, Universit\"at Ulm, 2017.
+\end{thebibliography}
+\end{document}

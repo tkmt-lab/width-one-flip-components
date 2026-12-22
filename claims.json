@@ -1,0 +1,206 @@
+{
+  "version": "1.0.0",
+  "status": "released",
+  "model": "Fixed coordinate labels (i,0) and (j,1) on a width-one lattice trapezoid. Use every lattice point. Positive integer capacities at every vertex including all four endpoints. Count boundary edges in the degree. Add capacity to 3 inside a row and to 2 at an endpoint. A flip exchanges diagonals in a strictly convex quadrilateral and preserves all bounds. Marks are arrivals at row-interior vertices of original capacity one.",
+  "domain": "M, Q, R and S require m,n >= 2. D, C, H, K and their corollary G allow m,n >= 1.",
+  "claims": [
+    {
+      "id": "M",
+      "subject": "Coordinate faces, words and moves",
+      "assumptions": "This board with m,n >= 2 unit intervals.",
+      "conclusion": "Shuffles encode triangulations bijectively. Stationary runs give degree increments. Admissible adjacent unlike swaps are exactly legal flips.",
+      "locations": [
+        "paper.tex#sec:M"
+      ],
+      "evidence_type": "Paper proof",
+      "evidence_files": [
+        "paper.tex"
+      ],
+      "reproduce": "Peel from the left leg and invert by horizontal slices. Count the cross edges at arrival and during each run. Inspect the two faces across each internal edge."
+    },
+    {
+      "id": "P",
+      "subject": "Finite coordinate check",
+      "assumptions": "m,n independently 2 or 3. Bottom capacities 1 through n, top 1 through m, independently at all vertices.",
+      "conclusion": "Across 7,489 assignments the marked test agrees on all 666,660 ordered admissible pairs including self-pairs. The all-comparison distance agrees on the 635,386 reachable pairs.",
+      "locations": [
+        "paper.tex#sec:P"
+      ],
+      "evidence_type": "Exhaustive finite comparison",
+      "evidence_files": [
+        "paper.tex",
+        "TABLES.md",
+        "replay/legacy/TABLES.md",
+        "check_packet.py"
+      ],
+      "reproduce": "Compare coordinate BFS with the comparisons in Q, using the two distinct denominators in Table 1. For the finite check run python3 -B check_packet.py && python3 -OB check_packet.py"
+    },
+    {
+      "id": "Q",
+      "subject": "Reachability and shortest length",
+      "assumptions": "This board with m,n >= 2 unit intervals. At least one admissible triangulation. Both inputs admissible.",
+      "conclusion": "Reachability is equivalent to identical marked arrival order. Within a component, distance counts disagreements over all mn bottom–top interval pairs.",
+      "locations": [
+        "paper.tex#sec:Q"
+      ],
+      "evidence_type": "Paper proof",
+      "evidence_files": [
+        "paper.tex"
+      ],
+      "reproduce": "Derive the arrows and four endpoint units. Use i−j to locate all nonsingleton chains. Delete sources down to the intersection of true sets from each side. Each differing bit changes once."
+    },
+    {
+      "id": "R",
+      "subject": "Sharp component count",
+      "assumptions": "This board with m,n >= 2 unit intervals. Fix nonnegative counts a,b of marked interiors. Lengths and capacity placements may vary.",
+      "conclusion": "The maximum is binom(a+b,a). One board realizes every merge for each a,b. If ab=0 every nonempty instance has one component. Empty graphs have zero.",
+      "locations": [
+        "paper.tex#sec:R"
+      ],
+      "evidence_type": "Paper proof",
+      "evidence_files": [
+        "paper.tex"
+      ],
+      "reproduce": "Count merges via Q. Use lengths 2 max(1,a) and 2 max(1,b) and odd marks. Double each letter when ab>0. Otherwise take all B then all T. Compare the fixed 3 by 4 counterexample."
+    },
+    {
+      "id": "S",
+      "subject": "Connection to Boolean reconfiguration",
+      "assumptions": "This board with m,n >= 2 unit intervals. Use only the mn comparisons, binary implications and endpoint units.",
+      "conclusion": "The solution graph of this explicit 2-CNF is the flip graph. Same-component Hamming distance and the general reachability criterion are known. Locating the chains from degrees and attaining the bound require the strip arguments.",
+      "locations": [
+        "paper.tex#sec:S"
+      ],
+      "evidence_type": "Reduction and comparison of cited results",
+      "evidence_files": [
+        "paper.tex",
+        "VERIFICATION-RECORD.md"
+      ],
+      "reproduce": "Check Q's one-bit correspondence. Compare Lemma 4.3 of Gopalan et al. with Schwerdtfeger's identification condition. Trace both the cycle obstruction and the source flip in the proof of Lemma 4.9. Compare Pitman (2011), Lemma 8 and Corollary 9, with Scharpfenecker (2017), proof of Theorem 43. Pitman assumes binary clauses on distinct variables. Here only differing variables change, so all four endpoint units are preserved. Distinguish the bound by complementary pairs in Pitman's Theorem 10 from the count by marks in R. Check the restriction to the difference in Q, then count shuffles and follow R for simultaneous attainment."
+    },
+    {
+      "id": "L",
+      "subject": "Lean results on comparison tables",
+      "assumptions": "For height_encoding_iff, n > 0 and every height is at most n. Positive capacities at every vertex including all endpoints for both connected_iff_marked (two legal tables) and board_component_bound (pairwise disconnected legal representatives). Arbitrary nonnegative mark counts for sharp_for_all.",
+      "conclusion": "Height rules correspond to legality of threshold tables. Agreement on marked cells characterizes existence of a one-bit walk. The table component bound is sharp.",
+      "locations": [
+        "paper.tex#sec:L"
+      ],
+      "evidence_type": "On 2026-12-22 all eight modules passed type checking with the official release of Lean 4.35.0. For each of the four main declarations Lean reported only propext, Classical.choice and Quot.sound. The formal proofs cover bounded heights and comparison tables, reachability on tables, the component bound and its attainment. The paper proves the coordinate correspondence, degrees, flips, shortest distances and D, C, H and K.",
+      "evidence_files": [
+        "paper.tex",
+        "formal/README.md",
+        "formal/Board.lean",
+        "formal/Encoding.lean",
+        "formal/Chains.lean",
+        "formal/Connectivity.lean",
+        "formal/Classification.lean",
+        "formal/Extremal.lean",
+        "formal/Blocks.lean",
+        "formal/Results.lean",
+        "formal/lean-toolchain",
+        "formal/verify.sh",
+        "PROVENANCE.json",
+        "VERIFICATION-RECORD.md"
+      ],
+      "reproduce": "Read height_encoding_iff, connected_iff_marked, board_component_bound and sharp_for_all in declaration order. With Lean 4.35.0 on PATH, run bash formal/verify.sh and inspect the four axiom lists."
+    },
+    {
+      "id": "D",
+      "subject": "Feasibility and witness",
+      "assumptions": "This board with m,n >= 1 and a fixed merge of all marks preserving each row order. B < T. N counts its admissible face sets. L=m+n, G=(m+1)(n+1), A counts mark-label characters. Finite positive decimal tokens. Word-sized indices and expected amortized constant dictionary access.",
+      "conclusion": "Decide N>0 and recover faces if feasible without listing solutions. Expected O(input bytes + A + G + output bytes) time per physical line.",
+      "locations": [
+        "paper.tex#sec:D"
+      ],
+      "evidence_type": "Paper proof and finite coordinate comparison in Table 2",
+      "evidence_files": [
+        "paper.tex",
+        "TABLES.md",
+        "check_packet.py",
+        "replay/legacy/TABLES.md",
+        "replay/rank/TABLES.md"
+      ],
+      "reproduce": "Saturate at max(2, opposite length). Retain a shortest run per last direction and position. Trace parents and check faces against the original request. For the finite check run python3 -B check_packet.py && python3 -OB check_packet.py"
+    },
+    {
+      "id": "C",
+      "subject": "Exact count",
+      "assumptions": "This board with m,n >= 1 and a fixed merge of all marks preserving each row order. B < T. N counts its admissible face sets. L=m+n, G=(m+1)(n+1), A counts mark-label characters. Integer arrays. One operation per multiple-precision addition.",
+      "conclusion": "Count N including zero using O(GL) states and at most two additions out of each. Values are at most binom(L,m).",
+      "locations": [
+        "paper.tex#sec:C"
+      ],
+      "evidence_type": "Paper proof and finite coordinate comparison in Table 2",
+      "evidence_files": [
+        "paper.tex",
+        "TABLES.md",
+        "check_packet.py",
+        "replay/legacy/TABLES.md",
+        "replay/rank/TABLES.md"
+      ],
+      "reproduce": "Sum histories separately by direction and run length. Induct on the last step and compare positivity with D. For the finite check run python3 -B check_packet.py && python3 -OB check_packet.py"
+    },
+    {
+      "id": "H",
+      "subject": "Immediate neighbors",
+      "assumptions": "This board with m,n >= 1 and a fixed merge of all marks preserving each row order. B < T. N counts its admissible face sets. L=m+n, G=(m+1)(n+1), A counts mark-label characters. Member input. In-memory integer arrays with word-sized indices and runs.",
+      "conclusion": "Return both adjacent face sets with a missing value for each absent side, without counting or enumeration. Time O(G+L log L+A), space O(G+L) words plus O(A) characters.",
+      "locations": [
+        "paper.tex#sec:H"
+      ],
+      "evidence_type": "Paper proof and finite coordinate comparison in Table 2",
+      "evidence_files": [
+        "paper.tex",
+        "TABLES.md",
+        "check_packet.py",
+        "replay/legacy/TABLES.md",
+        "replay/rank/TABLES.md"
+      ],
+      "reproduce": "Compute shortest initial runs backwards, test the join, pivot as far right as possible and take an extreme completion. Check singleton and empty classes. For the finite check run python3 -B check_packet.py && python3 -OB check_packet.py"
+    },
+    {
+      "id": "K",
+      "subject": "Rank and inverse",
+      "assumptions": "This board with m,n >= 1 and a fixed merge of all marks preserving each row order. B < T. N counts its admissible face sets. L=m+n, G=(m+1)(n+1), A counts mark-label characters. Integer arrays. S_c capacity bits, h=bitlength(binom(L,m)), w=ceil(log2(L+2)). In-memory array indexing.",
+      "conclusion": "Members correspond in order to ranks 0 <= k < N. Reject nonmembers and invalid ranks, all ranks if N=0. Preparation O(S_c+A+Lw²+G(h+w)) bit time and O(G(h+w)) working bits. Reuse takes O(L(h+w)) bit time per valid query including coordinate input or output.",
+      "locations": [
+        "paper.tex#sec:K"
+      ],
+      "evidence_type": "Paper proof and finite coordinate comparison in Table 2",
+      "evidence_files": [
+        "paper.tex",
+        "TABLES.md",
+        "check_packet.py",
+        "replay/legacy/TABLES.md",
+        "replay/rank/TABLES.md"
+      ],
+      "reproduce": "Partition by next letter, sum over initial run stops and follow child intervals. Check the independent coordinate order in both directions. For the finite check run python3 -B check_packet.py && python3 -OB check_packet.py"
+    },
+    {
+      "id": "G",
+      "subject": "Rank predicates on tuples",
+      "assumptions": "This board with m,n >= 1 and a fixed merge of all marks preserving each row order. B < T. N counts its admissible face sets. L=m+n, G=(m+1)(n+1), A counts mark-label characters. All arguments share the same board and prescription. A predicate completely specifies the desired tuples of finite arity k>=1.",
+      "conclusion": "Coordinatewise inverse rank bijects satisfying rank tuples with the desired coordinate tuples.",
+      "locations": [
+        "paper.tex#sec:G"
+      ],
+      "evidence_type": "Corollary of K",
+      "evidence_files": [
+        "paper.tex"
+      ],
+      "reproduce": "Take the product of K and restrict it to the predicate. Compare the two different classes on the all-one 2 by 3 board."
+    }
+  ],
+  "finite_orders": "Both lengths in {2,3}, capacities independently 1 or 2. Feasibility and counts for 576 assignments and 992 orders including 192 empty classes. Neighbors and both rank directions for 2,656 member inputs and as many valid ranks. The rank catalog is a fixed coordinate input.",
+  "not_claimed": [
+    "Zero capacities, wider strips, omitted points or relabeling.",
+    "A finite distance between components or attainment at arbitrary fixed positions.",
+    "New general 2-CNF, enumeration or ranking principles, priority or exhaustive literature coverage.",
+    "Formal proofs of the coordinate correspondence, actual degrees, flips, shortest distance or four procedures. Independent verification of G beyond its premise K.",
+    "A general algorithm or cost bound for arbitrary predicates, or transfer across classes."
+  ],
+  "remaining_obligations": [
+    "ECCC TR15-101 and TR16-024, the second OpenAlex page of citations to Gopalan et al. and some full texts remain unread. Priority is unresolved."
+  ]
+}

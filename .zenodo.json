@@ -1,0 +1,14 @@
+{
+  "title": "Flip components and prescribed orders for degree-bounded triangulations of width-one lattice trapezoids",
+  "upload_type": "publication",
+  "publication_type": "article",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Takimoto, Tatsuhiko"
+    }
+  ],
+  "description": "Manuscript. This work has not undergone external peer review. Width one, fixed labels, every lattice point, positive integer capacities including all four endpoints. Degrees include boundary edges and are bounded by capacity plus 3 in row interiors or plus 2 at endpoints. With m,n >= 2 intervals and at least one admissible triangulation, legal flip reachability is equivalent to the same arrival order at interior vertices of original capacity one. Distance within a component counts disagreements on all mn interval pairs. Fixing the two mark counts a,b and varying lengths and capacity placements gives maximum binom(a+b,a), with one board per pair realizing all merges. A nonempty instance with ab=0 is connected. An empty board has zero components. With m,n >= 1 and one prescribed merge, the paper gives feasibility, coordinate recovery and counting including empty classes, immediate neighbors with missing sides, and zero-based rank and inverse for B < T. Appendix G is a corollary within one class. No extension to zero capacities or wider strips, guaranteed attainment at fixed positions, distance across components, general rank-predicate algorithm, or claim of priority. On 2026-12-22 all eight modules passed type checking with the official release of Lean 4.35.0. For each of the four main declarations Lean reported only propext, Classical.choice and Quot.sound. The formal proofs cover bounded heights and comparison tables, reachability on tables, the component bound and its attainment. The paper proves the coordinate correspondence, degrees, flips, shortest distances and D, C, H and K. OpenAI Codex helped derive the component criterion and the construction attaining the bound. It drafted proofs and the eight Lean modules, wrote and ran numerical and boundary checks, and prepared the English manuscript and accompanying files. Codex and Anthropic's Claude reviewed prior work. Anthropic's Claude Fable helped select results and define the scope. The records give no model versions for Codex, Fable or the Claude literature review. A separate reader, Claude Opus 5.6, checked the arguments and ran independent enumerations on small boards. Tatsuhiko Takimoto takes responsibility for the claims and presentation. The article and data use CC BY 4.0. Code and Lean use Apache-2.0.",
+  "license": "cc-by-4.0",
+  "publication_date": "2026-12-24"
+}
